@@ -48,7 +48,7 @@ const CreateEvent = () => {
         </label>
         <label>
           Start date
-          <input name="startDate" type="datetime-local" value={form.startDate} onChange={handleChange} />
+          <input name="startDate" type="datetime-local" value={form.startDate} onChange={handleChange} required />
         </label>
         <label>
           End date

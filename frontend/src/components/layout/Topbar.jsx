@@ -1,17 +1,24 @@
-import { useAuth } from '../../context/AuthContext.jsx';
+import { Link } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 const Topbar = () => {
   const { user, logout } = useAuth();
   return (
     <header className="topbar">
-      <div>
-        <h1>Smart Event Management</h1>
-        <p>Plan, organize and collaborate with ease.</p>
+      <div className="topbar-brand">
+        <h1>Smart Event</h1>
+        <span className="topbar-tagline">Event Management System</span>
       </div>
       {user && (
         <div className="user-menu">
-          <span>{user.firstName || user.email}</span>
-          <button type="button" onClick={logout}>
+          <div className="user-info">
+            <span className="user-name">{user.firstName || user.email}</span>
+            <span className="user-role">{user.role}</span>
+          </div>
+          <Link to="/settings/profile" className="profile-link">
+            Profile
+          </Link>
+          <button type="button" onClick={logout} className="logout-btn">
             Logout
           </button>
         </div>
@@ -21,4 +28,3 @@ const Topbar = () => {
 };
 
 export default Topbar;
-
